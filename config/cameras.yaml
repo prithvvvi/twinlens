@@ -1,0 +1,22 @@
+# Which camera each lens uses. We use ONE iPhone (Continuity Camera) for both:
+# Lens 2 looks at the whole board, Lens 1 uses only the W arm part of the same
+# picture (set during calibration).
+#
+# "name" is matched against the camera names macOS reports (not case
+# sensitive). Run  python -m vision.list_cameras  to see them. If the name match
+# fails, put the camera number in "index" instead.
+
+flow:              # Lens 2, the whole intersection from above
+  name: "iPhone"   # Continuity Camera shows up as "<name>'s iPhone Camera"
+  index: null
+  width: 1280
+  height: 720
+
+enforcement:       # Lens 1, the W arm, from the same iPhone
+  name: "iPhone"
+  index: null
+  width: 1280
+  height: 720
+  # If Lens 1 can't open the iPhone while Lens 2 is using it, set this to true.
+  # Lens 2 then passes its frames to Lens 1 (start Lens 2 first).
+  share_from_flow: false

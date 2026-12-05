@@ -1,0 +1,59 @@
+# TwinLens settings. Calibration files (lane zones, stop lines) are separate:
+# calibration_flow.yaml and calibration_enforcement.yaml, made by vision/calibrate.py
+
+hub_url: "http://127.0.0.1:8000"
+
+# which signal phase each approach belongs to. Approaches are named by the
+# road arm the cars come from: W = cars coming from the west (driving east).
+approach_phase:
+  N: NS
+  S: NS
+  E: EW
+  W: EW
+
+detector:
+  mode: yolo                  # yolo or bgsub (background subtraction backup)
+  weights: models/yolo26n.pt  # change to models/toycars.pt after training
+  imgsz: 640
+  conf: 0.25
+  classes: [2, 3, 5, 7]       # COCO car, motorcycle, bus, truck. Set to null for our trained model.
+  device: auto                # auto picks mps on Apple Silicon, cpu otherwise
+
+bgsub:
+  diff_threshold: 40          # how different a pixel must be from the empty board
+  min_area_px: 250            # ignore blobs smaller than this (dust, shadows)
+  max_area_px: 30000          # ignore blobs bigger than this (a hand)
+  max_match_px: 80            # how far a car can move between frames and keep its ID
+
+flow:
+  report_every_s: 0.2
+  stopped_speed_cm_s: 2.0     # slower than this counts as stopped
+  speed_window_s: 0.5
+  smooth_reports: 5
+
+enforcement:
+  approach: W                 # which approach Lens 1 watches
+  grace_s: 0.3                # ignore crossings this soon after red starts (message delay)
+  line_margin: 0.15           # how far past the ends of the stop line still counts
+
+controller:
+  decide_every_s: 0.5
+  heartbeat_every_s: 0.5
+  flow_stale_s: 2.0           # no queue data for this long -> ask the Uno for fixed-time
+  baud: 115200
+
+# demo timing. These must match the numbers at the top of the Arduino sketch.
+optimizer:
+  min_green_s: 5
+  max_green_s: 20
+  extend_s: 3                 # how much green to add while cars keep coming
+  max_wait_s: 30              # nobody waits longer than this (stops starvation)
+  switch_ratio: 1.5           # switch when the red road has 1.5x the demand...
+  switch_margin: 1.0          # ...plus this much
+  wait_weight: 0.2            # 1 second of waiting counts as 0.2 of a car
+
+# Natural Resources Canada factors, see the build guide for sources
+emissions:
+  engine_litres: 3.0
+  idle_l_per_h_per_litre: 0.6
+  co2_kg_per_l: 2.3

@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+logs/*.log
+recordings/*.mp4
+enforcement/evidence/*.jpg
+models/*.pt
+vision/train/raw/
+vision/train/dataset/
+vision/train/runs/
+config/background_*.png
+dashboard/node_modules/
+.DS_Store

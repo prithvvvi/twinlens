@@ -1,0 +1,13 @@
+ultralytics>=8.4      # YOLO26 + ByteTrack (also installs PyTorch and OpenCV)
+opencv-python>=4.9
+numpy
+pyserial>=3.5
+fastapi>=0.115
+uvicorn[standard]>=0.30
+pydantic>=2.7
+pyyaml
+requests
+websockets>=13
+cv2-enumerate-cameras>=1.4
+httpx
+pytest
