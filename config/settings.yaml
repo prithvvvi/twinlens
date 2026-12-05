@@ -12,7 +12,7 @@ approach_phase:
   W: EW
 
 detector:
-  mode: yolo                  # yolo or bgsub (background subtraction backup)
+  mode: bgsub                 # yolo or bgsub (background subtraction backup)
   weights: models/yolo26n.pt  # change to models/toycars.pt after training
   imgsz: 640
   conf: 0.25
